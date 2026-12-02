@@ -30,13 +30,19 @@ Glittering tears are falling down on▍
 - **零 npm 依赖**：只需要 Node.js 和 Windows 自带的 PowerShell。
 - **干净退出**：Ctrl+C 或播完后停音频、还原窗口位置、销毁全屏叠窗、清掉所有闪光定时器。
 
-## 环境要求
+## 环境要求与验证范围
 
-- Windows 10 / 11
-- Node.js 18 或更新（开发时使用 v26）
-- PowerShell 5.1（Windows 自带）
-- 推荐 Windows Terminal（24 位色和 DECSTBM 滚动区显示最稳定）
-- 可选：Python 3.10+，用于把 SRT 生成为 `show.json`
+| 项目 | 要求 / 验证值 |
+| --- | --- |
+| 操作系统 | 仅 Windows。开发与验证环境为 **Windows 11 专业版 10.0.26300**（`Microsoft Windows NT 10.0.26300.0`）；Windows 10 未逐一验证 |
+| Node.js | 18 或更新；验证版本 **v26.13.1** |
+| PowerShell | Windows PowerShell **5.1.26100.9818**（系统自带） |
+| 终端 | 推荐 Windows Terminal（24 位真彩 + DECSTBM 滚动区）；传统 conhost 未做完整验证 |
+| 显示器 | 单屏 / 多屏均可；全屏叠窗按 `SystemInformation.VirtualScreen` 覆盖整个虚拟桌面 |
+| 运行时依赖 | 零 npm 依赖；不需要另装播放器或第三方运行库 |
+| Python（可选） | 3.10+，仅用于把 SRT 生成为 `show.json`，只使用标准库 |
+
+> 平台是硬约束：音频播放依赖 WPF `MediaPlayer`，全屏闪光依赖 WinForms 叠窗，窗口抖动走 Win32 `SetWindowPos`，因此 macOS / Linux 无法运行。
 
 ## 快速开始
 
@@ -266,6 +272,30 @@ WPF `MediaPlayer` 依赖系统解码器。MP3、WAV 最稳；FLAC、部分 M4A �
 
 改 `FLASH_STYLE` 里对应效果的 `gap`（间隔）、`chance`（概率）、`hold`（停留）和 `opacity`（桌面不透明度），或者用 `--no-fx` 关掉全部演出。
 
-## 版权
+## 参考项目与致谢
 
-本仓库不包含任何音频、歌词字幕或第三方字体。使用者需自行准备内容，并确保拥有相应版权或授权；请勿分发受版权保护的音源与歌词。
+显示风格参考了 [miku-remove](https://github.com/miaowu104-gif/miku-remove)（《初音未来的消失》，但是 `winget uninstall`）：英文歌词逐行累积、当前行原地补全、底部固定信息的排版思路来自它。
+
+需要说明的是：
+
+- 参考项目**没有提供任何开源许可证**（仓库中没有 LICENSE 文件，GitHub 元数据 license 为 `null`），其代码处于“保留所有权利”状态，不能复制、修改后再发布。
+- 本项目**没有复制或改写参考项目的代码**，所有源码均为独立实现：`src/` 中的导出符号与本项目零重合，逐行比对后只剩通用的 ESM / PowerShell 调用样板（例如 `import { spawn } from 'node:child_process'`）；功能层面的相似（逐行歌词、终端排版、读取真实播放位置）属于不受版权保护的思想。
+- 参考项目通过可配置地址在运行时下载音频；本项目不下载任何音频，仓库内也不含音源、歌词或字体。
+
+## 代码检查
+
+仓库没有构建步骤，改完源码可以只做静态检查：
+
+```powershell
+node --check subtitle-player.mjs
+python -m py_compile build_bilingual_show.py build_show.py word_srt.py fuse_words.py align_ctc.py
+powershell -NoProfile -Command "[void][System.Management.Automation.Language.Parser]::ParseFile('screen-flash.ps1',[ref]$null,[ref]$null); 'PS_OK'"
+```
+
+`screen-flash.ps1` 内嵌的 C# 在首次运行时由 `Add-Type` 编译；修改该脚本后，建议按“制作一首新歌”的流程实际跑一遍带 `fxTimeline` 的短样例。
+
+## 许可证
+
+本项目源码以 [MIT License](LICENSE) 发布，可自由使用、修改和再分发，保留版权声明即可。
+
+音源、歌词文本、翻译与第三方字体**不在许可证范围内**，仓库也不包含这些内容。使用者需自行准备并确保拥有相应版权或授权，请勿分发受版权保护的音源与歌词。
