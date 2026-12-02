@@ -1,0 +1,32 @@
+{
+ "title": "Sample",
+ "duration": 4,
+ "lines": [
+  {
+   "i": 0,
+   "start": 0,
+   "end": 4,
+   "text": "Twinkle twinkle little star",
+   "translation": "一闪一闪小星星",
+   "mood": "neutral",
+   "glitch": false,
+   "fx": "normal",
+   "words": [
+    { "w": "Twinkle", "m": "neutral" },
+    { "w": "twinkle", "m": "neutral" },
+    { "w": "little", "m": "neutral" },
+    { "w": "star", "m": "neutral" }
+   ]
+  }
+ ],
+ "cues": [
+  { "s": 0, "e": 1, "l": 0, "k": 0 },
+  { "s": 1, "e": 2, "l": 0, "k": 1 },
+  { "s": 2, "e": 3, "l": 0, "k": 2 },
+  { "s": 3, "e": 4, "l": 0, "k": 3 }
+ ],
+ "fxTimeline": [
+  { "t": 0, "fx": "normal" },
+  { "t": 2, "fx": "glitch" }
+ ]
+}

@@ -1,0 +1,24 @@
+# 个人曲目数据：音频、歌词字幕、生成结果都不入库
+presets.json
+still-shining/
+out/
+songs/
+build_still.py
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.srt
+
+# 参考项目与字体（不随模板分发）
+miku-remove/
+fonts/
+
+# 工具产物
+__pycache__/
+*.pyc
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
